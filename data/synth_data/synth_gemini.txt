@@ -1,0 +1,113 @@
+¡Hola! ¿Cómo andas?
+¿Qué me cuentas de nuevo?
+Hace un montón que no nos vemos, a ver cuándo se hace.
+A ver qué día de estos nos tomamos un café con calma.
+Buenísimo, me parece una gran idea.
+No te preocupes, yo me encargo de eso más al rato.
+Ahorita lo reviso rápido y te digo qué opino.
+Déjame checarlo con calma en la computadora y te aviso.
+Ya voy en camino, llego en unos 10 o 15 minutos.
+Hay muchísimo tráfico por aquí, voy a llegar un poco tarde.
+¿A qué hora nos vemos hoy al final?
+Mándame la ubicación por WhatsApp cuando puedas.
+¿Ya comiste o pedimos algo a la casa?
+Se me antojó una pizza para cenar, ¿cómo ves?
+Oye, ¿te acuerdas de lo que hablamos ayer en la noche?
+Te lo juro, no tenía ni idea de que eso había pasado.
+¡Qué locura! No me lo esperaba para nada, la verdad.
+Literalmente me pasó exactamente lo mismo la semana pasada.
+La verdad, no estoy nada de acuerdo con esa decisión.
+Siento que podríamos hacerlo de una manera mucho más eficiente.
+Totalmente, opino exactamente lo mismo que tú.
+¿Crees que sea buena idea hacer eso hoy mismo?
+Mejor lo dejamos para el lunes, ¿no? Ya es tarde.
+Ya quedó listo el documento, revísalo porfa en cuanto tengas chance.
+Te acabo de mandar un correo con toda la información adjunta.
+El archivo está súper pesado, no me deja enviarlo por aquí.
+Reinicia el módem a ver si con eso ya se arregla el internet.
+Estoy en una junta súper aburrida, te marco cuando salga.
+No me entra la llamada, mándame un mensaje de voz mejor.
+Se me va a apagar el celular, tengo 2% de batería y no traigo cargador.
+Qué frío hace hoy, no quiero salir de mi cama para nada.
+El clima está rarísimo últimamente, ayer hacía muchísimo calor.
+¿Qué planes tienes para el fin de semana? ¿Armamos algo?
+Yo creo que me voy a quedar a ver películas en la casa todo el sábado.
+Uy no, eso suena a que va a ser un problema enorme después.
+Gracias por avisarme, lo voy a tener en cuenta para la próxima.
+¿Me pasas el contacto de la persona que me comentaste el otro día?
+Ya te hice la transferencia, checa tu aplicación y me avisas si te llega.
+No me aparece el pago reflejado en el sistema, qué cosa más rara.
+¿Quieres que pase por ti a tu casa o nos vemos directo allá?
+Nos vemos directamente en el restaurante a las 8 en punto.
+Fíjate que no me había dado cuenta de ese detalle hasta que me dijiste.
+Qué buena onda, me da muchísimo gusto por ti, de verdad.
+¡Muchas felicidades! Te lo mereces después de tanto esfuerzo que le pusiste.
+Apenas voy saliendo del trabajo, estoy cansadísimo hoy.
+Hoy fue un día pesadísimo en la oficina, no paré ni un segundo.
+No encuentro las llaves del coche, creo que las perdí otra vez.
+Creo que dejé mi chamarra en tu casa ayer, ¿la viste por ahí?
+Avísame si necesitas ayuda con ese proyecto y nos conectamos.
+Cualquier cosa me escribes y lo revisamos juntos paso a paso.
+Me parece perfecto, quedamos así entonces para mañana.
+Dale, nos vemos al rato. ¡Cuídate mucho!
+Un abrazo grande, que estés muy bien y me saludas a todos.
+No tengo ni idea de cómo resolver este error en el código de Python.
+Estoy entrenando un modelo de lenguaje pequeño con mis propios mensajes.
+A ver si esta vez sí funciona el script de entrenamiento, ya le cambié los parámetros.
+Ya instalé todas las librerías pero me sigue marcando un error en la consola.
+Voy a tener que leer la documentación oficial otra vez desde cero.
+Qué dolor de cabeza, llevo como tres horas buscando dónde está el bug.
+Al fin compiló sin errores, qué alivio me acaba de dar.
+La base de datos se cayó en la madrugada y nadie se dio cuenta.
+¿Pudiste revisar el pull request que te mandé en la mañana?
+Vamos a subir a producción el viernes por la noche para que no haya problemas.
+No me dio tiempo de terminar la presentación, me faltaron dos diapositivas.
+Mañana muy temprano le sigo avanzando a esto con un café.
+Me urge terminar este reporte antes del mediodía porque me lo están pidiendo.
+Te dejé un par de comentarios en el archivo compartido, chécalos porfa.
+No te olvides de guardar los cambios en la nube antes de cerrar todo.
+¿Cómo ves si le agregamos más ejemplos al texto para que quede más claro?
+Creo que le falta un poco de contexto a esta parte, se lee muy directo.
+Esa frase suena un poco rara en español, yo la cambiaría por otra cosa.
+Me gusta mucho cómo quedó el diseño final, se ve súper profesional.
+¿Sabes a qué hora abre la tienda mañana domingo?
+Tengo que pasar al súper rápido a comprar unas cosas que me faltan.
+Se me olvidó comprar leche y huevos, ni modo, toca ir al Oxxo.
+Voy a hacer una pasta para cenar, ¿te quedas a comer conmigo?
+Ese restaurante nuevo del que todos hablan está buenísimo, tienes que ir.
+No me gustó nada la comida de ese lugar, la verdad, me decepcionó mucho.
+¿Ya viste el último episodio de la serie? Está increíble.
+No me vayas a dar spoilers, todavía no lo veo y apenas voy en la primera temporada.
+Estuvo buenísima la película de ayer, me encantó el final.
+Qué aburrido estuvo el partido, casi me quedo dormido viéndolo.
+Me quedé dormido a la mitad del video de YouTube que me mandaste.
+Ayer me desvelé muchísimo trabajando y ahorita me estoy muriendo de sueño.
+Tengo que levantarme tempranísimo mañana porque tengo un vuelo.
+Voy a poner la alarma a las 6 de la mañana a ver si logro pararme.
+Qué pereza, no quiero que sea lunes todavía, el fin de semana se fue volando.
+Ya casi es viernes, qué emoción, ya no aguanto la semana.
+Feliz fin de semana, pásatela increíble y descansa mucho.
+Ojalá te mejores pronto, descansa y toma mucha agua.
+Tómate un té caliente y acuéstate un rato a ver si se te pasa el malestar.
+Me duele muchísimo la cabeza desde hace como dos horas, voy a tomar algo.
+Creo que me estoy enfermando de la garganta, me duele al pasar saliva.
+Fui al doctor en la mañana y me dio medicamento para la infección.
+Tranquilo, todo va a salir súper bien mañana, ya verás que sí.
+No te estreses de más por eso, de verdad no vale la pena preocuparse tanto.
+Tómatelo con calma, respira un momento y luego seguimos revisando.
+Estoy súper emocionado por el viaje de la próxima semana, ya quiero irme.
+Ya tengo las maletas listas desde hace dos días, no quiero que se me olvide nada.
+Se nos va a hacer tardísimo para llegar al aeropuerto si no salimos ya.
+Acuérdate de llevar tu pasaporte a la mano, no se te vaya a olvidar en la casa.
+Me cobraron de más en el recibo de la luz este mes, voy a tener que reclamar.
+Tengo que llamar al banco en un rato para arreglar lo del bloqueo de la tarjeta.
+La aplicación del banco está fallando otra vez, no me deja entrar a mi cuenta.
+¿Cuánto te costó al final el boleto para el concierto? Para ir haciendo cuentas.
+Pásame tu cuenta clave para depositarte mi parte de lo de ayer.
+Ahí te va el dinero de la cena del otro día, muchas gracias por invitar.
+Muchas gracias por todo tu apoyo, te debo una gigante con esto.
+De nada, ya sabes que con mucho gusto te ayudo cuando lo necesites.
+Eres un crack, literalmente me salvaste la vida con esta información.
+Nos estamos viendo la próxima semana sin falta para ponernos al día.
+Si cambian de plan me avisan con tiempo por favor para organizarme.
+Listo, ya quedó agendado en el calendario, te mando la invitación por correo.
