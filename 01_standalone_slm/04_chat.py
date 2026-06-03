@@ -24,7 +24,6 @@ while True:
 
     input_ids = tokenizer.encode(user_input, return_tensors="pt").to(device)
 
-    # Generate text based on your input
     output = model.generate(
         input_ids,
         max_length=50,

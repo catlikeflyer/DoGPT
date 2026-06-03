@@ -1,59 +1,76 @@
-import torch
-from transformers import GPT2LMHeadModel, GPT2TokenizerFast
+import os
 
-def test_baseline_model(model_path="./spanish_baseline_slm"):
-    print(f"🔄 Loading baseline model from: {model_path}...")
-    
-    # 1. Load the saved baseline model and tokenizer
+import torch
+from peft import PeftModel
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+SCRIPT_DIR = os.path.dirname(__file__)
+
+MODEL_ID = "Qwen/Qwen3.5-0.8B"
+ADAPTER_DIR = os.path.join(
+    SCRIPT_DIR, "slm_baseline_checkpoints", "qwen3.5-0.8b-lora", "final"
+)
+
+
+def get_torch_dtype():
+    if torch.cuda.is_available():
+        return torch.float16
+    return torch.float32
+
+
+def test_baseline_model():
+    print(f"Loading Qwen base model: {MODEL_ID}")
+    print(f"Loading LoRA adapter from: {ADAPTER_DIR}")
+
     try:
-        model = GPT2LMHeadModel.from_pretrained(model_path)
-        tokenizer = GPT2TokenizerFast.from_pretrained(model_path)
+        tokenizer = AutoTokenizer.from_pretrained(MODEL_ID, use_fast=True)
+        if tokenizer.pad_token_id is None:
+            tokenizer.pad_token = tokenizer.eos_token
+
+        base_model = AutoModelForCausalLM.from_pretrained(
+            MODEL_ID, torch_dtype=get_torch_dtype()
+        )
+        model = PeftModel.from_pretrained(base_model, ADAPTER_DIR)
     except Exception as e:
-        print(f"❌ Error loading model: {e}")
-        print("Make sure Phase 1 pre-training completed and saved files to that directory.")
+        print(f"Error loading model/adapter: {e}")
+        print("Run 02_baseline_slm/01_training.py first to create the adapter.")
         return
 
-    # Put model in evaluation mode and move to GPU if available
-    device = "cuda" if torch.cuda.is_available() else "cpu"
+    device = (
+        "mps"
+        if torch.backends.mps.is_available()
+        else ("cuda" if torch.cuda.is_available() else "cpu")
+    )
     model.to(device)
     model.eval()
-    
-    print(f"✅ Model loaded successfully on device: {device}\n")
-    print("="*60)
-    print("🤖 RUNNING BASELINE WIKIPEDIA-SPANISH INFERENCE TESTS")
-    print("="*60)
 
-    # 2. Define encyclopedic seed prompts to test general knowledge/grammar
-    test_prompts = [
-        "La capital de España es",
-        "La historia de la literatura",
-        "El sistema solar es un"
-    ]
+    print(f"Model ready on device: {device}\n")
+    print("=" * 60)
+    print("RUNNING QWEN BASELINE INFERENCE TESTS")
+    print("=" * 60)
 
-    # 3. Generation loop
+    test_prompts = ["Hola, que tal?", "Hoy quiero hablar de", "Siento que"]
+
     for i, prompt in enumerate(test_prompts, 1):
         print(f"\nTest Prompt #{i}: '{prompt}'")
-        
-        # Tokenize the input prompt
         inputs = tokenizer(prompt, return_tensors="pt").to(device)
-        
-        # Generate text using sampling for natural variety
+
         with torch.no_grad():
             outputs = model.generate(
                 **inputs,
-                max_length=60,                  # Length of the generation
-                do_sample=True,                 # Enable sampling to avoid rigid text
-                top_k=50,                       # Limits pool to top 50 likely tokens
-                top_p=0.92,                     # Nucleus sampling for diversity
-                temperature=0.7,                # Controls randomness (lower = more predictable)
-                no_repeat_ngram_size=2,         # Prevents the model from getting stuck in loops
-                pad_token_id=tokenizer.eos_token_id
+                max_new_tokens=60,
+                do_sample=True,
+                top_k=50,
+                top_p=0.92,
+                temperature=0.7,
+                no_repeat_ngram_size=2,
+                pad_token_id=tokenizer.eos_token_id,
             )
-        
-        # Decode and print the result
+
         generated_text = tokenizer.decode(outputs[0], skip_special_tokens=True)
-        print(f"👉 Generated Output:\n{generated_text}")
+        print(f"Generated Output:\n{generated_text}")
         print("-" * 40)
+
 
 if __name__ == "__main__":
     test_baseline_model()

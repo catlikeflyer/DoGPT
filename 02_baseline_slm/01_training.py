@@ -1,82 +1,104 @@
+import os
+
 import torch
-from tqdm.auto import tqdm
+from datasets import load_dataset
+from peft import LoraConfig, TaskType, get_peft_model
 from transformers import (
-    GPT2Config,
-    GPT2LMHeadModel,
-    GPT2TokenizerFast,
+    AutoModelForCausalLM,
+    AutoTokenizer,
+    DataCollatorForLanguageModeling,
     Trainer,
     TrainingArguments,
 )
-from datasets import load_dataset
+from transformers.trainer_utils import get_last_checkpoint
 
-# 1. Load the Spanish Wikipedia text dataset
-print("Loading dataset...")
-dataset = load_dataset("davidquicast/wikipedia-txt-spanish", split="train")
+SCRIPT_DIR = os.path.dirname(__file__)
+REPO_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, ".."))
 
-# 2. Setup a standard Spanish/multilingual tokenizer
-tokenizer = GPT2TokenizerFast.from_pretrained("gpt2")
-tokenizer.pad_token = tokenizer.eos_token
+MODEL_ID = "Qwen/Qwen3.5-0.8B"
+DATA_FILE = os.path.join(REPO_ROOT, "data", "data.txt")
+OUTPUT_DIR = os.path.join(SCRIPT_DIR, "slm_baseline_checkpoints", "qwen3.5-0.8b-lora")
+FINAL_DIR = os.path.join(OUTPUT_DIR, "final")
+MAX_LENGTH = 256
 
-# 3. Tokenize the corpus
-progress_bar = tqdm(total=len(dataset), desc="Tokenizing")
+
+def get_torch_dtype():
+    if torch.cuda.is_available():
+        return torch.float16
+    return torch.float32
+
+
+print("Loading chat dataset...")
+dataset = load_dataset("text", data_files={"train": DATA_FILE})
+
+tokenizer = AutoTokenizer.from_pretrained(MODEL_ID, use_fast=True)
+if tokenizer.pad_token_id is None:
+    tokenizer.pad_token = tokenizer.eos_token
 
 
 def tokenize_function(examples):
-    outputs = tokenizer(examples["text"], truncation=True, max_length=256)
-    progress_bar.update(len(examples["text"]))
-    return outputs
+    return tokenizer(examples["text"], truncation=True, max_length=MAX_LENGTH)
 
 
 print("Tokenizing data...")
-tokenized_datasets = dataset.map(
-    tokenize_function, batched=True, remove_columns=["text"]
+tokenized_datasets = dataset["train"].map(
+    tokenize_function,
+    batched=True,
+    remove_columns=["text"],
 )
-progress_bar.close()
 
-# 4. Define a compact SLM Architecture
-config = GPT2Config(
-    vocab_size=tokenizer.vocab_size,
-    n_positions=256,
-    n_embd=256,  # Higher capacity to absorb vocabulary
-    n_layer=6,  # Structured enough for grammatical patterns
-    n_head=8,
+print("Loading base model...")
+model = AutoModelForCausalLM.from_pretrained(MODEL_ID, torch_dtype=get_torch_dtype())
+
+lora_config = LoraConfig(
+    task_type=TaskType.CAUSAL_LM,
+    r=8,
+    lora_alpha=16,
+    lora_dropout=0.05,
+    target_modules=[
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj",
+    ],
 )
-model = GPT2LMHeadModel(config)
+model = get_peft_model(model, lora_config)
 
-import os
-from transformers.trainer_utils import get_last_checkpoint
+data_collator = DataCollatorForLanguageModeling(tokenizer=tokenizer, mlm=False)
 
-# 5. Training Configurations
-output_dir = "./slm_baseline_checkpoints"
 training_args = TrainingArguments(
-    output_dir=output_dir,
-    overwrite_output_dir=False,
-    num_train_epochs=1,  # Adjust based on your computational time constraints
-    per_device_train_batch_size=32,
-    save_strategy="epoch",  # Save checkpoints at the end of every epoch
-    save_steps=5000,
-    logging_steps=500,
-    learning_rate=5e-4,
-    weight_decay=0.01,
-    fp16=torch.cuda.is_available(),  # Accelerates training if using an NVIDIA GPU
-    use_mps_device=torch.backends.mps.is_available(),  # Use Apple Silicon (MPS) if available
+    output_dir=OUTPUT_DIR,
+    num_train_epochs=3,
+    per_device_train_batch_size=2,
+    gradient_accumulation_steps=8,
+    learning_rate=2e-4,
+    warmup_ratio=0.06,
+    logging_steps=25,
+    save_strategy="epoch",
+    save_total_limit=2,
+    fp16=torch.cuda.is_available(),
+    dataloader_pin_memory=not torch.backends.mps.is_available(),
+    report_to="none",
 )
 
-# 6. Initialize Trainer
 trainer = Trainer(
     model=model,
     args=training_args,
     train_dataset=tokenized_datasets,
+    data_collator=data_collator,
 )
 
-# 7. Start Training & Save Baseline
-print("Starting baseline pre-training...")
-last_checkpoint = get_last_checkpoint(output_dir) if os.path.isdir(output_dir) else None
+print("Starting Qwen LoRA fine-tuning...")
+last_checkpoint = get_last_checkpoint(OUTPUT_DIR) if os.path.isdir(OUTPUT_DIR) else None
 if last_checkpoint is not None:
     print(f"Resuming training from {last_checkpoint}")
 trainer.train(resume_from_checkpoint=last_checkpoint)
 
-print("Saving baseline model...")
-model.save_pretrained("./spanish_baseline_slm")
-tokenizer.save_pretrained("./spanish_baseline_slm")
-print("Baseline ready!")
+print("Saving LoRA adapter...")
+os.makedirs(FINAL_DIR, exist_ok=True)
+trainer.model.save_pretrained(FINAL_DIR)
+tokenizer.save_pretrained(FINAL_DIR)
+print(f"Baseline LoRA adapter saved to: {FINAL_DIR}")
