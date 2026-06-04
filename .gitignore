@@ -8,6 +8,7 @@
 # Data and Datasets
 data/
 !data/.keep
+**/raw_data
 
 # Model Artifacts and Checkpoints
 01_standalone_slm/artifacts/
@@ -36,3 +37,12 @@ dist/
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+# Logs and Temporary Files
+logs/
+*.log
+tmp/
+*.tmp
+*.bak
+*.swp
+*.swo
